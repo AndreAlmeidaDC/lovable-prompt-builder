@@ -10,6 +10,25 @@ Ela atende:
 - projetos novos e projetos existentes que precisam de auditoria ou recuperação;
 - uso manual, por prompts, e uso conectado por ferramenta/MCP/skill do Lovable.
 
+## Novidades da versão 2026.12.26
+
+- Agent mode passa a Build mode; aprovar o plano inicia o build.
+- Apps nativos iPhone/Android (beta de 17/12/2026) entram como modo de projeto. A versão anterior dizia que o Lovable não fazia app nativo.
+- Alertas novos: draft usa os dados reais, permissões por conector, navegação com conta logada, migrações destrutivas e testes automáticos.
+- Atualização por script (`scripts/skill_update.py`): verificação com cache, atualização e retorno só com autorização, origem fixada e manifesto de integridade.
+
+## Atualização
+
+```bash
+python3 scripts/skill_update.py check                      # só consulta
+python3 scripts/skill_update.py apply --version X --yes    # depois da sua autorização
+python3 scripts/skill_update.py rollback --yes             # desfaz (instalação por cópia)
+```
+
+Quem tem uma versão anterior a esta precisa atualizar à mão uma última vez, com `git pull` ou
+baixando a pasta de novo, porque o script ainda não existia nela. Detalhes em
+[references/version-check.md](references/version-check.md).
+
 ## O problema
 
 Quando o Lovable recebe um pedido amplo, precisa adivinhar produto, stack, dados,
@@ -24,7 +43,7 @@ A skill separa essas camadas e escolhe um processo proporcional ao projeto.
 - backend, Supabase, auth e integrações deixaram de ser padrão obrigatório;
 - foi adicionado o modo **Experience/Marketing Site**;
 - sites públicos usam acessibilidade por padrão;
-- Project Knowledge, Plan mode, Agent mode, Design Guidance, Skills e browser testing
+- Project Knowledge, Plan mode, Build mode, Design Guidance, Skills e browser testing
   entraram no fluxo;
 - o kickoff monolítico foi substituído por knowledge → plano → prompt atômico →
   verificação;
@@ -52,6 +71,11 @@ código pesado.
 
 Auditoria, preservação do que funciona, mudança mínima, teste de regressão e rollback.
 
+### Mobile nativo (beta do Lovable)
+
+App iPhone/Android em Expo e React Native, novo ou ligado a um projeto web. Preview não
+substitui aparelho, e submissão às lojas pede autorização.
+
 ### Component/UI
 
 Componente ou página isolada dentro de projeto existente.
@@ -64,7 +88,7 @@ Componente ou página isolada dentro de projeto existente.
 4. Produz os artefatos necessários — não todos por ritual.
 5. Cria Project Knowledge.
 6. Usa Design Guidance e Plan mode quando cabem.
-7. Implementa uma unidade por vez em Agent mode.
+7. Implementa uma unidade por vez em Build mode.
 8. Verifica em mensagem separada.
 9. Exige gate humano antes de publicar.
 
@@ -142,7 +166,8 @@ e regressões conhecidas.
 ## Fontes oficiais do Lovable
 
 - Plan mode: https://docs.lovable.dev/features/plan-mode
-- Agent mode: https://docs.lovable.dev/features/agent-mode
+- Changelog: https://docs.lovable.dev/changelog
+- Apps nativos (beta): https://docs.lovable.dev/features/mobile-apps
 - Knowledge: https://docs.lovable.dev/features/knowledge
 - Skills: https://docs.lovable.dev/features/skills
 - Design Guidance: https://docs.lovable.dev/features/design-guidance

@@ -162,6 +162,7 @@ expected_modes = {
     "experience-marketing-site",
     "existing-project-repair",
     "component-ui",
+    "mobile-native-beta",
 }
 if set(metadata.get("supported_project_modes", [])) != expected_modes:
     errors.append("metadata.supported_project_modes is incomplete or contains drift")
@@ -244,12 +245,14 @@ for phrase in (
 platform = read_text("references/platform-lovable.md")
 for phrase in (
     "Plan mode",
-    "Agent mode",
+    "Build mode",
     "Project Knowledge",
     "Design Guidance",
     "browser testing",
     "frontend-only",
     "submissão inicia o build",
+    "Draft não isola dados",
+    "features/mobile-apps",
 ):
     if phrase.lower() not in platform.lower():
         errors.append(f"platform-lovable.md missing current Lovable concept: {phrase}")

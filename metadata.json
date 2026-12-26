@@ -1,7 +1,7 @@
 {
   "name": "lovable-prompt-builder",
-  "version": "2026.09.01",
-  "last_standardized_at": "2026-09-01 23:18 GMT-3",
+  "version": "2026.12.26",
+  "last_standardized_at": "2026-12-26 GMT-3",
   "description": "Skill for planning, building, redesigning, auditing, testing and releasing websites and web apps with Lovable. Supports product apps, experiential/marketing sites and existing-project recovery without forcing unnecessary backend infrastructure.",
   "license": "MIT",
   "origin_url": "https://github.com/AndreAlmeidaDC/lovable-prompt-builder",
@@ -13,7 +13,8 @@
     "product-app",
     "experience-marketing-site",
     "existing-project-repair",
-    "component-ui"
+    "component-ui",
+    "mobile-native-beta"
   ],
   "execution_modes": [
     "manual-prompt-bridge",
@@ -32,12 +33,14 @@
       "reason": "The host agent may check the canonical repository, consult official documentation, and research user-provided references. Private project data must not be transmitted without explicit consent."
     },
     "subprocess": {
-      "expected": false,
-      "reason": "The skill package itself does not require shell execution."
+      "expected": true,
+      "reason": "Only the bundled update helper: scripts/skill_update.py calls git when the skill is a clone."
     },
     "dependency_install": {
       "expected": false,
       "reason": "The skill package has no runtime dependencies to install."
     }
-  }
+  },
+  "default_branch": "main",
+  "platform_claims_verified_at": "2026-12-26"
 }

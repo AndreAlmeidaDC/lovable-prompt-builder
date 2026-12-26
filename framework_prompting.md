@@ -20,11 +20,12 @@ Guarda propósito, termos, stack, regras de marca, segurança, acessibilidade e 
 
 ### Plano
 
-Produzido em Plan mode. Investiga e organiza a sequência sem alterar código.
+Produzido em Plan mode. Investiga e organiza a sequência sem alterar código. Aprovar o
+plano inicia o Build, então revise o limite antes.
 
 ### Prompt atômico
 
-Executado em Agent mode. Muda uma responsabilidade e declara o que preservar.
+Executado em Build mode. Muda uma responsabilidade e declara o que preservar.
 
 ### Verificação
 
@@ -38,7 +39,7 @@ Misturar os quatro em um “kickoff prompt” gigante aumenta drift e mudanças 
 
 ```text
 fontes → modo → especificação → Project Knowledge → Plan mode
-→ revisão do plano → Design Guidance quando aplicável → Agent mode atômico
+→ revisão do plano → Design Guidance quando aplicável → Build mode atômico
 → verificação → próximo passo → release
 ```
 
@@ -122,10 +123,10 @@ Não implemente nem publique.
 
 ---
 
-## 6. Prompt de Agent mode
+## 6. Prompt de Build mode
 
 ```text
-MODO: Agent. Não publique.
+MODO: Build. Não publique.
 
 ESTADO
 [último estado verificado]

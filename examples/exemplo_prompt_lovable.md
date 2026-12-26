@@ -71,10 +71,10 @@ Não implemente e não publique.
 
 ---
 
-## 3. Primeiro prompt de Agent mode
+## 3. Primeiro prompt de Build mode
 
 ```text
-MODO: Agent. Não publique.
+MODO: Build. Não publique.
 
 ESTADO
 Projeto novo, sem backend. Use a stack atual criada pelo Lovable.

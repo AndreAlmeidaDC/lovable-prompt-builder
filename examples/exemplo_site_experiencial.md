@@ -58,7 +58,7 @@ Não adicione backend, formulário real ou analytics. Não implemente nem publiq
 ## Prompt que aciona Design Guidance e o primeiro build
 
 ```text
-MODO: Agent. Não publique.
+MODO: Build. Não publique.
 
 Use a Experience Spec aprovada. Mostre três direções visuais realmente distintas antes
 do build. Para cada uma, diferencie composição, tipografia, hierarquia, linguagem de
@@ -93,4 +93,4 @@ Não implemente a interação, não corrija outro escopo e não publique.
 ## Próxima unidade
 
 Depois do aceite visual, volte a Plan mode para detalhar estados, tecnologia, fallback e
-testes da interação assinatura. Só então gere o próximo prompt atômico de Agent mode.
+testes da interação assinatura. Só então gere o próximo prompt atômico de Build mode.

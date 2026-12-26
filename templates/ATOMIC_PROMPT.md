@@ -1,6 +1,6 @@
 # Atomic Lovable Prompt
 
-**Mode:** Agent
+**Mode:** Build
 **Publish:** forbidden in this step
 
 ## Current state

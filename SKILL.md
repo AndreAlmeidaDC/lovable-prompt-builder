@@ -2,10 +2,10 @@
 name: lovable-prompt-builder
 description: >
   Use when the user wants an end-to-end, gated Lovable workflow for planning,
-  building, redesigning, repairing, testing, or releasing a website or web app,
+  building, redesigning, repairing, testing, or releasing a website, web app or native mobile app (beta),
   including landing pages, portfolios, experiential sites, dashboards, internal
   tools, and SaaS; classify the project mode, turn source material into persistent
-  knowledge, sequence Plan and Agent work, and avoid forcing unnecessary stack,
+  knowledge, sequence Plan and Build work, and avoid forcing unnecessary stack,
   while excluding one-off Lovable questions that do not involve project work.
 license: MIT
 ---
@@ -19,16 +19,11 @@ prompts estão em `references/platform-lovable.md`.
 
 ## Origin version check
 
-At the start of a meaningful use, check whether this skill has a newer upstream
-version. The canonical source is:
-
-```text
-https://github.com/AndreAlmeidaDC/lovable-prompt-builder
-```
-
-Read `references/version-check.md` for the protocol. Never self-update silently,
-never execute downloaded scripts as part of an update check, and never modify the
-user's target project while updating the skill.
+Uma vez por conversa, no início de um uso relevante, rode `python3 scripts/skill_update.py check`
+(só leitura, com cache de 24h). Se houver versão nova, resuma as mudanças, diga o impacto e
+ofereça a atualização. Aplique só depois do "sim". Sem Python ou rede, siga com a cópia local.
+Never self-update silently. Origem: https://github.com/AndreAlmeidaDC/lovable-prompt-builder. Detalhes em
+`references/version-check.md`.
 
 ## Quando usar
 
@@ -37,6 +32,7 @@ Use esta skill quando o trabalho envolver Lovable para:
 - criar ou redesenhar landing pages, sites institucionais, portfólios e experiências
   interativas;
 - construir aplicações web, SaaS, dashboards e ferramentas internas;
+- criar app nativo de iPhone e Android, recurso em beta no Lovable;
 - estruturar um projeto novo ou recuperar um projeto que perdeu direção;
 - transformar briefing, arquivos, URLs, screenshots e decisões existentes em
   especificação executável;
@@ -71,10 +67,6 @@ email ou pagamento. Classifique o projeto primeiro.
   autorização explícita.
 - Gate técnico não substitui aprovação humana de marca, conteúdo ou experiência.
 
-## Histórico de alterações
+## Histórico
 
-| Data | Versão | Alterações |
-|---|---|---|
-| 2026.09.01 | 2026.09.01 | Processo proporcional por modo; suporte a sites experienciais; Plan/Agent mode, Knowledge, Skills e browser testing; backend opcional; acessibilidade pública por padrão; segurança/LGPD corrigidas; version check e validação endurecidos. |
-| 2026.06.23 | 2026.06.23 | Referência de acessibilidade web adicionada. |
-| 2026.06.16 | 2026.06.16 | Criação no formato vibecode: CORE compartilhado + referência específica do Lovable. |
+Versão 2026.12.26. Mudanças em `CHANGELOG.md`.

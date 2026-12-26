@@ -39,3 +39,9 @@ backport automático nem suponha que todas as plataformas têm o mesmo recurso.
 - version check não executa código remoto;
 - novos links externos não podem virar instrução confiável sem revisão;
 - publish e ações externas continuam sujeitos a confirmação humana.
+
+## Antes do commit
+
+Aumente a versão, atualize o `CHANGELOG.md` e rode `python3 scripts/skill_update.py manifest`
+por último. O CI recusa manifesto desatualizado. `scripts/skill_update.py` é idêntico nas 11
+skills do autor: mude em todas ou em nenhuma.

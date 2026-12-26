@@ -83,7 +83,9 @@ Sinais:
 
 Aplicativo iOS/Android com APIs e distribuição nativas.
 
-Lovable é orientado a web responsiva/PWA. Quando o requisito for binário nativo, App
+O Lovable cria apps nativos com Expo e React Native em beta desde dezembro de 2026. Serve
+para app novo ou companheiro de um projeto web dele. Quando o requisito for binário nativo
+maduro, App
 Store/Play, APIs nativas profundas ou experiência offline nativa, verifique e escolha
 uma ferramenta mobile apropriada. Não descreva responsive web como app nativo.
 

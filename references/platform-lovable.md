@@ -3,7 +3,7 @@
 Referência específica da plataforma Lovable. Leia depois de classificar o modo do
 projeto no CORE.
 
-> **Snapshot de capacidades:** 2026-09-01. O Lovable muda rápido. Em projeto existente,
+> **Snapshot de capacidades:** 2026-12-26. O Lovable muda rápido. Em projeto existente,
 > inspecione a stack e as configurações atuais; em projeto novo, consulte a documentação
 > oficial quando a escolha técnica for material.
 
@@ -18,6 +18,8 @@ Fontes oficiais principais:
 - https://docs.lovable.dev/features/testing
 - https://docs.lovable.dev/tips-tricks/security-best-practices
 - https://docs.lovable.dev/integrations/github
+- https://docs.lovable.dev/features/mobile-apps
+- https://docs.lovable.dev/changelog
 
 ---
 
@@ -35,17 +37,39 @@ procedimento correto é:
    obrigatórios sem verificar o projeto.
 4. Não migre stack durante uma mudança visual ou funcional sem escopo próprio.
 
-O Lovable é voltado a web. Ele pode produzir experiências responsivas/PWA, mas não é
-builder de aplicativo mobile nativo.
+### Web ou app nativo
+
+Desde 17 de dezembro de 2026 o Lovable também cria apps nativos de iPhone e Android, em
+**beta**, com Expo e React Native. Dá para começar um app do zero ou acrescentar um a um
+projeto web, compartilhando contas e dados.
+
+- Diga "app nativo para iPhone/Android" no pedido. "Versão mobile" ou "mobile-friendly"
+  resulta em site responsivo.
+- O projeto web precisa estar no template TanStack Start. Projeto antigo em React + Vite
+  passa por atualização antes, com escopo próprio.
+- O preview em nuvem não exige conta Apple ou Google. Publicar exige as duas contas.
+- Preview não prova push, compra, permissão ou módulo nativo. Teste em aparelho.
+- Submissão às lojas é ação externa e pede autorização explícita.
+
+Beta muda rápido: confirme limites em https://docs.lovable.dev/features/mobile-apps antes
+de prometer prazo ou recurso.
 
 ---
 
-## 2. Modos de execução
+## 2. Modos do Lovable e formas de operar
+
+| Modo | Uso |
+|---|---|
+| Chat | conversar e investigar, sem construir |
+| Plan | produzir plano revisável, sem alterar código |
+| Build | implementar (é o antigo Agent mode) |
+
+Se a conta ainda mostrar "Agent", trate como Build.
 
 ### Ponte manual
 
 Use quando a skill está em ChatGPT, Claude ou outro host sem ferramenta Lovable
-conectada. Entregue Project Knowledge, prompt de Plan mode, prompt atômico de Agent mode
+conectada. Entregue Project Knowledge, prompt de Plan mode, prompt atômico de Build mode
 e prompt de verificação, um por vez.
 
 ### Execução conectada
@@ -92,8 +116,10 @@ começar pelo gatilho e a skill deve manter um trabalho principal bem definido.
 
 ### Plano
 
-Plan mode pensa sem alterar código. Quando aprovado, o plano mais recente fica em
-`.lovable/plan.md`. O plano não substitui Project Knowledge.
+Plan mode pensa sem alterar código. O plano em andamento fica em `.lovable/plan.md`.
+**Aprovar o plano muda o projeto para Build e inicia a implementação**, e o arquivo vai
+para `.lovable/plan/` com data. Por isso, defina o limite do primeiro build antes de
+aprovar. O plano não substitui Project Knowledge.
 
 ---
 
@@ -108,7 +134,7 @@ Plan mode pensa sem alterar código. Quando aprovado, o plano mais recente fica 
    o prompt já deve limitar essa etapa.
 7. Inspecionar diff/preview.
 8. Retornar a Plan mode quando a próxima unidade exigir decisão.
-9. Usar Agent mode para uma unidade de implementação.
+9. Usar Build mode para uma unidade de implementação.
 10. Verificar em prompt separado e repetir.
 11. Publicar somente após gate humano e técnico.
 
@@ -238,7 +264,7 @@ Investigue o projeto e produza um plano editável com:
 Não implemente. Não publique.
 ```
 
-### C. Prompt atômico de Agent mode
+### C. Prompt atômico de Build mode
 
 Use `templates/ATOMIC_PROMPT.md`. Uma mudança, critérios observáveis, sem deploy.
 
@@ -327,7 +353,19 @@ ser indexado. Gerar a meta tag é diferente de configurar a conta e submeter sit
 
 ---
 
-## 11. Git, preview e publicação
+## 11. Git, drafts, preview e publicação
+
+- **Draft não isola dados.** É uma cópia do projeto com chat e preview próprios, mas usa os
+  mesmos dados do projeto. Teste em draft com dado real altera dado real.
+- **Conectores:** cada um aceita "Always allow", "Ask each time" ou "Never allow". Use
+  "Ask each time" para escrita, dinheiro, mensagem e exclusão. Evite "Always allow all
+  tools" em conexão que escreve.
+- **Navegação assistida:** o Lovable pode agir em sites com a conta logada da pessoa. Trate
+  como ação externa, com autorização por tarefa.
+- **Migrações do Cloud** ficam em `drizzle/migrations/`. Mudança que quebra, como apagar
+  tabela, é recusada por padrão. Não peça para forçar sem backup e aprovação.
+- **Testes:** ao mudar regra de preço, limite ou permissão, o Lovable cria e roda testes.
+  Revise o que eles verificam; copy, estilo e markup não ganham teste.
 
 - Conecte GitHub quando ownership, revisão, branch, CI ou portabilidade justificarem.
 - Confirme como o projeto lida com branch/default branch antes de editar fora do Lovable.
@@ -348,7 +386,7 @@ workaround frágil e pode contornar a regra comercial da plataforma.
 Quando houver drift:
 
 1. atualize Project Knowledge;
-2. confira `.lovable/plan.md`;
+2. confira o plano em andamento em `.lovable/plan.md` e os aprovados em `.lovable/plan/`;
 3. referencie arquivos relevantes com `@`;
 4. informe o último estado verificado;
 5. peça uma correção atômica.

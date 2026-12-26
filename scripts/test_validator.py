@@ -66,7 +66,7 @@ def main() -> None:
         ("clean", lambda root: None, None),
         (
             "version-drift",
-            replace("metadata.json", "2026.09.01", "2026.09.02"),
+            replace("metadata.json", '"version": "2026', '"version": "2027'),
             "does not mention metadata version",
         ),
         (
